@@ -1,0 +1,182 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: evershop
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-08T21:29:14Z"
+    labels:
+      app: evershop
+      app.kubernetes.io/managed-by: Helm
+    name: evershop
+    namespace: default
+    resourceVersion: "49074"
+    uid: fd7a66ac-3476-4b2f-8f7b-0bb474b68fca
+  spec:
+    clusterIP: 10.43.190.175
+    clusterIPs:
+    - 10.43.190.175
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 3000
+      protocol: TCP
+      targetPort: 3000
+    selector:
+      app-type: evershop
+      app.kubernetes.io/name: evershop
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: evershop-postgresdb
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-08T21:03:27Z"
+    labels:
+      app.kubernetes.io/component: primary
+      app.kubernetes.io/instance: evershop-postgresdb
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: postgresql
+      app.kubernetes.io/version: 18.7.0
+      helm.sh/chart: postgresql-18.12.32
+    name: evershop-postgresdb-postgresql
+    namespace: default
+    resourceVersion: "40807"
+    uid: 6a1e08c6-bb53-48ce-99bf-6c578059c6db
+  spec:
+    clusterIP: 10.43.3.116
+    clusterIPs:
+    - 10.43.3.116
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: tcp-postgresql
+      port: 5432
+      protocol: TCP
+      targetPort: tcp-postgresql
+    selector:
+      app.kubernetes.io/component: primary
+      app.kubernetes.io/instance: evershop-postgresdb
+      app.kubernetes.io/name: postgresql
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: evershop-postgresdb
+      meta.helm.sh/release-namespace: default
+    creationTimestamp: "2026-12-08T21:03:27Z"
+    labels:
+      app.kubernetes.io/component: primary
+      app.kubernetes.io/instance: evershop-postgresdb
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: postgresql
+      app.kubernetes.io/version: 18.7.0
+      helm.sh/chart: postgresql-18.12.32
+    name: evershop-postgresdb-postgresql-hl
+    namespace: default
+    resourceVersion: "40810"
+    uid: 6a306978-716d-4426-82f3-d05d9856917e
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: tcp-postgresql
+      port: 5432
+      protocol: TCP
+      targetPort: tcp-postgresql
+    publishNotReadyAddresses: true
+    selector:
+      app.kubernetes.io/component: primary
+      app.kubernetes.io/instance: evershop-postgresdb
+      app.kubernetes.io/name: postgresql
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-12-08T18:54:11Z"
+    labels:
+      component: apiserver
+      provider: kubernetes
+    name: kubernetes
+    namespace: default
+    resourceVersion: "251"
+    uid: 44440f27-6f05-426f-a4ec-cf94e444967f
+  spec:
+    clusterIP: 10.43.0.1
+    clusterIPs:
+    - 10.43.0.1
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: 6443
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      field.cattle.io/targetWorkloadIds: '["default/rancher-pacman"]'
+      management.cattle.io/ui-managed: "true"
+    creationTimestamp: "2026-12-08T20:01:18Z"
+    name: rancher-pacman
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      controller: true
+      kind: Deployment
+      name: rancher-pacman
+      uid: df17d2ed-f6fd-4d7f-ada5-bae6b2c81666
+    resourceVersion: "22393"
+    uid: 626e133b-2661-4f81-bdf6-87c5b72eff7a
+  spec:
+    clusterIP: 10.43.163.30
+    clusterIPs:
+    - 10.43.163.30
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: 80tcp
+      port: 80
+      protocol: TCP
+      targetPort: 80
+    selector:
+      workload.user.cattle.io/workloadselector: apps.deployment-default-rancher-pacman
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,34 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  creationTimestamp: "2026-12-08T20:04:21Z"
+  generation: 2
+  name: proxy-ingress-rancher
+  namespace: default
+  resourceVersion: "52913"
+  uid: 231ec471-a9ff-4c51-9abd-a9bcafaf2a2e
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: pacman.example.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: rancher-pacman
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+  - host: evershop.example.com
+    http:
+      paths:
+      - backend:
+          service:
+            name: evershop
+            port:
+              number: 3000
+        path: /
+        pathType: Prefix
+status:
+  loadBalancer: {}
