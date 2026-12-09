@@ -3,23 +3,23 @@
 A production-style, multi-tier e-commerce platform deployed on a self-managed Kubernetes cluster running on OpenStack IaaS. The project demonstrates infrastructure provisioning, persistent NFS storage, external PostgreSQL database integration, Helm chart deployments, and Ingress-based HTTP routing.
 
 ## Architecture Overview
-
+```
 [Client / Browser]
-│  (HTTP: pacman.example.com / evershop.example.com)
-▼
+       │  (HTTP: pacman.example.com / evershop.example.com)
+       ▼
 [OpenStack Floating IP & Ingress Controller]
-│
-├───► [Service: rancher-pacman] ──► [Pacman Pod]
-│
-└───► [Service: evershop:3000] ──► [EverShop Deployment]
-│
-▼
-[Bitnami PostgreSQL StatefulSet]
-│
-▼
-[NFS Subdir External Provisioner]
-(PersistentVolumeClaim -> NFS Share)
-
+       │
+       ├───► [Service: rancher-pacman] ──► [Pacman Pod]
+       │
+       └───► [Service: evershop:3000] ──► [EverShop Deployment]
+                                                │
+                                                ▼
+                                  [Bitnami PostgreSQL StatefulSet]
+                                                │
+                                                ▼
+                                  [NFS Subdir External Provisioner]
+                                  (PersistentVolumeClaim -> NFS Share)
+```
 
 ## Tech Stack
 
